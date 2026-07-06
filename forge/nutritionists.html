@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutritionists — FORGE</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .nutri-full{ background:var(--plate); border:1px solid var(--line); border-radius:8px; padding:36px; display:grid; grid-template-columns:220px 1fr; gap:32px; margin-bottom:26px; scroll-margin-top:100px; }
+  .nutri-full img{ width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:8px; border:2px solid var(--ember); }
+  @media(max-width:760px){ .nutri-full{ grid-template-columns:1fr; } .nutri-full img{ max-width:160px; } }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><span class="dot"></span>FORGE</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-page="home">Home</a></li>
+      <li><a href="equipment.html" data-page="equipment">Equipment</a></li>
+      <li><a href="supplements.html" data-page="supplements">Supplements</a></li>
+      <li><a href="articles.html" data-page="articles">Articles</a></li>
+      <li><a href="nutritionists.html" data-page="nutritionists">Nutritionists</a></li>
+    </ul>
+    <div class="nav-cta" id="navAuthSlot"></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>★ FREE SHIPPING ON EQUIPMENT OVER $500</span>
+    <span>★ NEW: HIP THRUST MACHINE JUST RESTOCKED</span>
+    <span>★ BOOK A NUTRITIONIST THIS WEEK, SAVE 10%</span>
+    <span>★ THIRD-PARTY TESTED SUPPLEMENTS, ALWAYS</span>
+    <span>★ FREE SHIPPING ON EQUIPMENT OVER $500</span>
+    <span>★ NEW: HIP THRUST MACHINE JUST RESTOCKED</span>
+    <span>★ BOOK A NUTRITIONIST THIS WEEK, SAVE 10%</span>
+    <span>★ THIRD-PARTY TESTED SUPPLEMENTS, ALWAYS</span>
+  </div>
+</div>
+
+
+<header class="hero steel-texture" style="padding:64px 0 40px;">
+  <div class="wrap">
+    <div class="eyebrow">Coaching</div>
+    <h1 style="font-size:clamp(38px,6vw,64px)">Nutritionists</h1>
+    <p class="lead mt-16" style="max-width:600px">Book a real one-on-one session. Create a free account, pick your coach, and confirm a time — no forms, no runaround.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:56px">
+  <div class="wrap" id="nutriList"></div>
+</section>
+
+<div class="modal-overlay" id="bookModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('bookModal')">&times;</button>
+    <div class="eyebrow">Confirm Booking</div>
+    <h3 class="mt-16" id="modalName">—</h3>
+    <p class="muted mt-8" id="modalPrice">—</p>
+    <div class="field mt-24">
+      <label>Preferred Day</label>
+      <select id="bookDay">
+        <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+        <option>Thursday</option><option>Friday</option><option>Saturday</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Preferred Time</label>
+      <select id="bookTime">
+        <option>9:00 AM</option><option>11:00 AM</option><option>1:00 PM</option>
+        <option>3:00 PM</option><option>5:00 PM</option><option>7:00 PM</option>
+      </select>
+    </div>
+    <button class="btn btn-primary btn-block" id="confirmBookBtn">Confirm &amp; Pay</button>
+    <p class="form-note">Demo checkout — no real card is charged.</p>
+  </div>
+</div>
+
+<footer id="footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/footer.js"></script>
+<script>
+  initNav("nutritionists");
+  let activeNutri = null;
+
+  document.getElementById("nutriList").innerHTML = NUTRITIONISTS.map(n => `
+    <div class="nutri-full reveal" id="${n.id}">
+      <img src="${n.img}" alt="${n.name}">
+      <div>
+        <h3>${n.name}</h3>
+        <div class="nutri-title">${n.title}</div>
+        <div class="nutri-rating mt-8">★ <b>${n.rating}</b> (${n.reviews} reviews)</div>
+        <div class="chip-row mt-16">${n.specialties.map(s=>`<span class="chip">${s}</span>`).join("")}</div>
+        <p class="mt-16">${n.bio}</p>
+        <p class="muted mt-16"><strong style="color:var(--bone)">Credentials:</strong> ${n.credentials.join(" · ")}</p>
+        <div style="display:flex;align-items:center;gap:20px;margin-top:22px">
+          <span class="nutri-price">${money(n.price)} <span class="muted" style="font-size:13px">${n.unit}</span></span>
+          <button class="btn btn-primary book-btn" data-id="${n.id}">Book Session</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  document.querySelectorAll(".book-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if(!requireAuth(window.location.href + "#" + btn.dataset.id)) return;
+      activeNutri = findById(NUTRITIONISTS, btn.dataset.id);
+      document.getElementById("modalName").textContent = activeNutri.name;
+      document.getElementById("modalPrice").textContent = money(activeNutri.price) + " " + activeNutri.unit;
+      openModal("bookModal");
+    });
+  });
+
+  document.getElementById("confirmBookBtn").addEventListener("click", () => {
+    if(!activeNutri) return;
+    addBooking(activeNutri.id, activeNutri.name, activeNutri.price);
+    closeModal("bookModal");
+    showToast(`Booked ${activeNutri.name} — check My Dashboard.`);
+  });
+
+  // If arriving from a login redirect targeting a specific nutritionist, scroll to them
+  if(window.location.hash){
+    const el = document.querySelector(window.location.hash);
+    if(el) setTimeout(() => el.scrollIntoView({behavior:"smooth"}), 300);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dashboard — FORGE</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><span class="dot"></span>FORGE</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-page="home">Home</a></li>
+      <li><a href="equipment.html" data-page="equipment">Equipment</a></li>
+      <li><a href="supplements.html" data-page="supplements">Supplements</a></li>
+      <li><a href="articles.html" data-page="articles">Articles</a></li>
+      <li><a href="nutritionists.html" data-page="nutritionists">Nutritionists</a></li>
+    </ul>
+    <div class="nav-cta" id="navAuthSlot"></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<section class="section">
+  <div class="wrap">
+    <div class="eyebrow">Account</div>
+    <h1 class="mt-16" style="font-size:clamp(32px,5vw,50px)" id="welcomeHeading">My Dashboard</h1>
+
+    <div class="dash-grid mt-40">
+      <aside class="dash-nav">
+        <a href="#profile" class="active">Profile</a>
+        <a href="#bookings">Nutritionist Bookings</a>
+        <a href="#orders">Supplement Orders</a>
+      </aside>
+
+      <div>
+        <div class="panel" id="profile">
+          <h3>Profile</h3>
+          <div id="profileBody" class="mt-16"></div>
+        </div>
+
+        <div class="panel" id="bookings">
+          <h3>Nutritionist Bookings</h3>
+          <div id="bookingsBody" class="mt-16"></div>
+        </div>
+
+        <div class="panel" id="orders">
+          <h3>Supplement Orders</h3>
+          <div id="ordersBody" class="mt-16"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/footer.js"></script>
+<script>
+  initNav("");
+  const u = currentUser();
+  if(!u){
+    window.location.href = "login.html";
+  } else {
+    document.getElementById("welcomeHeading").textContent = `Welcome back, ${u.name.split(" ")[0]}`;
+
+    document.getElementById("profileBody").innerHTML = `
+      <p><strong style="color:var(--bone)">Name:</strong> ${u.name}</p>
+      <p class="mt-8"><strong style="color:var(--bone)">Email:</strong> ${u.email}</p>
+      <p class="mt-8"><strong style="color:var(--bone)">Goal:</strong> ${u.goal}</p>
+      <p class="mt-8"><strong style="color:var(--bone)">Member since:</strong> ${new Date(u.joined).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})}</p>
+    `;
+
+    const bookings = getBookings();
+    document.getElementById("bookingsBody").innerHTML = bookings.length ? bookings.map(b => `
+      <div class="booking-row">
+        <img src="${findById(NUTRITIONISTS,b.nutritionistId)?.img || ''}" alt="">
+        <div style="flex:1">
+          <strong style="color:var(--bone)">${b.nutritionistName}</strong>
+          <div class="muted" style="font-size:13px">Scheduled ${new Date(b.date).toLocaleDateString(undefined,{month:'short',day:'numeric'})} · ${money(b.price)}</div>
+        </div>
+        <span class="badge">${b.status}</span>
+      </div>
+    `).join("") : `<p class="muted">No bookings yet. <a href="nutritionists.html" style="color:var(--spark)">Browse nutritionists →</a></p>`;
+
+    const orders = getOrders();
+    document.getElementById("ordersBody").innerHTML = orders.length ? orders.map(o => `
+      <div class="booking-row">
+        <div style="flex:1">
+          <strong style="color:var(--bone)">${o.itemName}</strong>
+          <div class="muted" style="font-size:13px">Ordered ${new Date(o.date).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</div>
+        </div>
+        <span class="price">${money(o.price)}</span>
+      </div>
+    `).join("") : `<p class="muted">No orders yet. <a href="supplements.html" style="color:var(--spark)">Browse supplements →</a></p>`;
+  }
+</script>
+</body>
+</html>

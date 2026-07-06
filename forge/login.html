@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In — FORGE</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><span class="dot"></span>FORGE</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-page="home">Home</a></li>
+      <li><a href="equipment.html" data-page="equipment">Equipment</a></li>
+      <li><a href="supplements.html" data-page="supplements">Supplements</a></li>
+      <li><a href="articles.html" data-page="articles">Articles</a></li>
+      <li><a href="nutritionists.html" data-page="nutritionists">Nutritionists</a></li>
+    </ul>
+    <div class="nav-cta" id="navAuthSlot"></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<div class="auth-shell">
+  <div class="auth-card">
+    <div class="eyebrow">Welcome Back</div>
+    <h2 class="mt-16" style="font-size:34px">Log In</h2>
+    <div class="error-msg" id="errorMsg"></div>
+    <form id="loginForm" class="mt-24">
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" required placeholder="you@email.com">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="••••••••">
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Log In</button>
+    </form>
+    <p class="form-note">No account? <a href="signup.html" style="color:var(--spark)">Sign up here</a>.</p>
+  </div>
+</div>
+
+<footer id="footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/footer.js"></script>
+<script>
+  initNav("");
+  document.getElementById("loginForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const res = login({
+      email: document.getElementById("email").value.trim(),
+      password: document.getElementById("password").value
+    });
+    const errBox = document.getElementById("errorMsg");
+    if(!res.ok){
+      errBox.textContent = res.error;
+      errBox.style.display = "block";
+      return;
+    }
+    const redirect = sessionStorage.getItem("forge_redirect");
+    sessionStorage.removeItem("forge_redirect");
+    window.location.href = redirect || "account.html";
+  });
+</script>
+</body>
+</html>

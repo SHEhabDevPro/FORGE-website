@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipment — FORGE</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><span class="dot"></span>FORGE</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-page="home">Home</a></li>
+      <li><a href="equipment.html" data-page="equipment">Equipment</a></li>
+      <li><a href="supplements.html" data-page="supplements">Supplements</a></li>
+      <li><a href="articles.html" data-page="articles">Articles</a></li>
+      <li><a href="nutritionists.html" data-page="nutritionists">Nutritionists</a></li>
+    </ul>
+    <div class="nav-cta" id="navAuthSlot"></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>★ FREE SHIPPING ON EQUIPMENT OVER $500</span>
+    <span>★ NEW: HIP THRUST MACHINE JUST RESTOCKED</span>
+    <span>★ BOOK A NUTRITIONIST THIS WEEK, SAVE 10%</span>
+    <span>★ THIRD-PARTY TESTED SUPPLEMENTS, ALWAYS</span>
+    <span>★ FREE SHIPPING ON EQUIPMENT OVER $500</span>
+    <span>★ NEW: HIP THRUST MACHINE JUST RESTOCKED</span>
+    <span>★ BOOK A NUTRITIONIST THIS WEEK, SAVE 10%</span>
+    <span>★ THIRD-PARTY TESTED SUPPLEMENTS, ALWAYS</span>
+  </div>
+</div>
+
+
+<header class="hero steel-texture" style="padding:64px 0 40px;">
+  <div class="wrap">
+    <div class="eyebrow">The Floor</div>
+    <h1 style="font-size:clamp(38px,6vw,64px)">Equipment</h1>
+    <p class="lead mt-16" style="max-width:600px">Every machine below links out to full how-to instructions, what it trains, and the supplements that pair with it.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:56px">
+  <div class="wrap">
+    <div class="filter-bar" id="filterBar" style="align-items:center">
+      <div class="search-box"><input type="text" id="searchInput" placeholder="Search 30 machines..."></div>
+    </div>
+    <p class="muted mt-8" id="resultCount" style="margin-bottom:20px"></p>
+    <div class="grid grid-3" id="equipGrid"></div>
+  </div>
+</section>
+
+<footer id="footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/footer.js"></script>
+<script>
+  initNav("equipment");
+
+  const categories = ["All", ...new Set(EQUIPMENT.map(e => e.category))];
+  const catButtons = categories.map((c,i) =>
+    `<button class="filter-btn ${i===0?'active':''}" data-cat="${c}">${c}</button>`
+  ).join("");
+  document.getElementById("filterBar").insertAdjacentHTML("beforeend", catButtons);
+
+  let currentCat = "All";
+  let currentSearch = "";
+
+  function render(){
+    let list = currentCat === "All" ? EQUIPMENT : EQUIPMENT.filter(e => e.category === currentCat);
+    if(currentSearch){
+      const q = currentSearch.toLowerCase();
+      list = list.filter(e => e.name.toLowerCase().includes(q) || e.tagline.toLowerCase().includes(q) || e.muscles.some(m=>m.toLowerCase().includes(q)));
+    }
+    document.getElementById("resultCount").textContent = `${list.length} machine${list.length===1?"":"s"}`;
+    document.getElementById("equipGrid").innerHTML = list.map(e => `
+      <a href="equipment-detail.html?id=${e.id}" class="plate-card reveal">
+        <span class="rivet tl"></span><span class="rivet tr"></span>
+        <div class="card-media"><span class="card-tag">${e.category}</span><img src="${e.img}" alt="${e.name}" loading="lazy"></div>
+        <div class="card-body">
+          <h3>${e.name}</h3>
+          <p class="muted">${e.tagline}</p>
+          <div class="chip-row">${e.muscles.slice(0,3).map(m=>`<span class="chip">${m}</span>`).join("")}</div>
+          <div class="card-foot"><span class="price">${money(e.price)}</span><span class="btn btn-ghost btn-sm">Details</span></div>
+        </div>
+      </a>
+    `).join("");
+    initReveal();
+    initTilt();
+  }
+  render();
+
+  document.getElementById("filterBar").addEventListener("click", (e) => {
+    if(!e.target.matches(".filter-btn")) return;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    e.target.classList.add("active");
+    currentCat = e.target.dataset.cat;
+    render();
+  });
+
+  document.getElementById("searchInput").addEventListener("input", (e) => {
+    currentSearch = e.target.value.trim();
+    render();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplements — FORGE</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><span class="dot"></span>FORGE</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-page="home">Home</a></li>
+      <li><a href="equipment.html" data-page="equipment">Equipment</a></li>
+      <li><a href="supplements.html" data-page="supplements">Supplements</a></li>
+      <li><a href="articles.html" data-page="articles">Articles</a></li>
+      <li><a href="nutritionists.html" data-page="nutritionists">Nutritionists</a></li>
+    </ul>
+    <div class="nav-cta" id="navAuthSlot"></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>★ FREE SHIPPING ON EQUIPMENT OVER $500</span>
+    <span>★ NEW: HIP THRUST MACHINE JUST RESTOCKED</span>
+    <span>★ BOOK A NUTRITIONIST THIS WEEK, SAVE 10%</span>
+    <span>★ THIRD-PARTY TESTED SUPPLEMENTS, ALWAYS</span>
+    <span>★ FREE SHIPPING ON EQUIPMENT OVER $500</span>
+    <span>★ NEW: HIP THRUST MACHINE JUST RESTOCKED</span>
+    <span>★ BOOK A NUTRITIONIST THIS WEEK, SAVE 10%</span>
+    <span>★ THIRD-PARTY TESTED SUPPLEMENTS, ALWAYS</span>
+  </div>
+</div>
+
+
+<header class="hero steel-texture" style="padding:64px 0 40px;">
+  <div class="wrap">
+    <div class="eyebrow">Fuel</div>
+    <h1 style="font-size:clamp(38px,6vw,64px)">Supplements</h1>
+    <p class="lead mt-16" style="max-width:600px">Third-party tested, dosed at levels backed by research — not proprietary blends hiding the label.</p>
+  </div>
+</header>
+
+<section class="section" style="padding-top:56px">
+  <div class="wrap">
+    <div class="filter-bar" id="filterBar"></div>
+    <div class="grid grid-4" id="suppGrid"></div>
+  </div>
+</section>
+
+<footer id="footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/footer.js"></script>
+<script>
+  initNav("supplements");
+
+  const categories = ["All", ...new Set(SUPPLEMENTS.map(s => s.category))];
+  document.getElementById("filterBar").innerHTML = categories.map((c,i) =>
+    `<button class="filter-btn ${i===0?'active':''}" data-cat="${c}">${c}</button>`
+  ).join("");
+
+  function render(cat){
+    const list = cat === "All" ? SUPPLEMENTS : SUPPLEMENTS.filter(s => s.category === cat);
+    document.getElementById("suppGrid").innerHTML = list.map(s => `
+      <a href="supplement-detail.html?id=${s.id}" class="plate-card reveal">
+        <span class="rivet tl"></span><span class="rivet tr"></span>
+        <div class="card-media"><span class="card-tag">${s.category}</span><img src="${s.img}" alt="${s.name}"></div>
+        <div class="card-body">
+          <h3 style="font-size:19px">${s.name}</h3>
+          <p class="muted">${s.tagline}</p>
+          <div class="card-foot"><span class="price">${money(s.price)}</span><span class="btn btn-ghost btn-sm">View</span></div>
+        </div>
+      </a>
+    `).join("");
+    initReveal();
+    initTilt();
+  }
+  render("All");
+
+  document.getElementById("filterBar").addEventListener("click", (e) => {
+    if(!e.target.matches(".filter-btn")) return;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    e.target.classList.add("active");
+    render(e.target.dataset.cat);
+  });
+</script>
+</body>
+</html>

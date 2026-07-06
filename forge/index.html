@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORGE — Strength Equipment, Supplements & Coaching</title>
+<meta name="description" content="Strength equipment, science-backed supplements, coaching articles, and real nutritionists you can book — all in one place.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><span class="dot"></span>FORGE</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-page="home">Home</a></li>
+      <li><a href="equipment.html" data-page="equipment">Equipment</a></li>
+      <li><a href="supplements.html" data-page="supplements">Supplements</a></li>
+      <li><a href="articles.html" data-page="articles">Articles</a></li>
+      <li><a href="nutritionists.html" data-page="nutritionists">Nutritionists</a></li>
+    </ul>
+    <div class="nav-cta" id="navAuthSlot"></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>★ FREE SHIPPING ON EQUIPMENT OVER $500</span>
+    <span>★ NEW: HIP THRUST MACHINE JUST RESTOCKED</span>
+    <span>★ BOOK A NUTRITIONIST THIS WEEK, SAVE 10%</span>
+    <span>★ THIRD-PARTY TESTED SUPPLEMENTS, ALWAYS</span>
+    <span>★ FREE SHIPPING ON EQUIPMENT OVER $500</span>
+    <span>★ NEW: HIP THRUST MACHINE JUST RESTOCKED</span>
+    <span>★ BOOK A NUTRITIONIST THIS WEEK, SAVE 10%</span>
+    <span>★ THIRD-PARTY TESTED SUPPLEMENTS, ALWAYS</span>
+  </div>
+</div>
+
+<header class="hero steel-texture">
+  <canvas id="heroCanvas"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Est. For Those Who Load The Bar</div>
+      <h1>Train hard.<br>Recover harder.<br><em class="gradient-text">Repeat.</em></h1>
+      <p class="lead">Commercial-grade equipment, third-party-tested supplements, and coaching you can actually trust — built by people who lift, for people who lift.</p>
+      <div class="hero-actions">
+        <a href="equipment.html" class="btn btn-primary">Browse Equipment</a>
+        <a href="nutritionists.html" class="btn btn-ghost">Book a Nutritionist</a>
+      </div>
+      <div class="load-meter" aria-hidden="true"></div>
+      <div class="hero-stats">
+        <div class="stat"><b data-count="6400" data-suffix="+">0</b><span>Machines Shipped</span></div>
+        <div class="stat"><b data-count="30">0</b><span>Equipment Types</span></div>
+        <div class="stat"><b data-count="4">0</b><span>Certified Nutritionists</span></div>
+        <div class="stat"><b data-count="4.9" data-suffix="★">0</b><span>Average Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="plate-stack">
+        <img src="https://loremflickr.com/900/900/power-rack,gym" alt="Power rack in the FORGE showroom">
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">The Floor</div>
+        <h2>Featured Equipment</h2>
+      </div>
+      <a href="equipment.html" class="btn btn-ghost btn-sm">View All Equipment →</a>
+    </div>
+    <div class="grid grid-3" id="featuredEquipment"></div>
+  </div>
+</section>
+
+<section class="section section-alt steel-texture">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Fuel</div>
+        <h2>Best-Selling Supplements</h2>
+      </div>
+      <a href="supplements.html" class="btn btn-ghost btn-sm">View All Supplements →</a>
+    </div>
+    <div class="grid grid-4" id="featuredSupplements"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Learn</div>
+        <h2>Papers, Articles &amp; Tips</h2>
+      </div>
+      <a href="articles.html" class="btn btn-ghost btn-sm">Read All Articles →</a>
+    </div>
+    <div class="grid grid-3" id="featuredArticles"></div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Coaching</div>
+        <h2>Talk To A Real Nutritionist</h2>
+      </div>
+      <a href="nutritionists.html" class="btn btn-ghost btn-sm">See All Nutritionists →</a>
+    </div>
+    <div class="grid grid-2" id="featuredNutritionists"></div>
+  </div>
+</section>
+
+<section class="section text-center">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center">Get Stronger, In Your Inbox</div>
+    <h2 class="mt-16">One Email A Week. No Fluff.</h2>
+    <p class="lead mt-16" style="margin-inline:auto">Programming tips, new equipment drops, and honest supplement breakdowns — unsubscribe any time.</p>
+    <form class="mt-24" style="max-width:420px;margin:24px auto 0;display:flex;gap:10px" onsubmit="event.preventDefault(); showToast('Subscribed — welcome to the list.'); this.reset();">
+      <input type="email" required placeholder="you@email.com" style="flex:1;background:var(--plate);border:1px solid var(--line);color:var(--bone);padding:13px 14px;border-radius:4px;">
+      <button class="btn btn-primary" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer id="footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/footer.js"></script>
+<script>
+  initNav("home");
+  initParticles("heroCanvas");
+
+  function equipCard(e){
+    return `<a href="equipment-detail.html?id=${e.id}" class="plate-card reveal">
+      <span class="rivet tl"></span><span class="rivet tr"></span>
+      <div class="card-media"><span class="card-tag">${e.category}</span><img src="${e.img}" alt="${e.name}"></div>
+      <div class="card-body">
+        <h3>${e.name}</h3>
+        <p class="muted">${e.tagline}</p>
+        <div class="card-foot"><span class="price">${money(e.price)}</span><span class="btn btn-ghost btn-sm">Details</span></div>
+      </div>
+    </a>`;
+  }
+  function suppCard(s){
+    return `<a href="supplement-detail.html?id=${s.id}" class="plate-card reveal">
+      <span class="rivet tl"></span><span class="rivet tr"></span>
+      <div class="card-media"><span class="card-tag">${s.category}</span><img src="${s.img}" alt="${s.name}"></div>
+      <div class="card-body">
+        <h3 style="font-size:19px">${s.name}</h3>
+        <p class="muted">${s.tagline}</p>
+        <div class="card-foot"><span class="price">${money(s.price)}</span><span class="btn btn-ghost btn-sm">View</span></div>
+      </div>
+    </a>`;
+  }
+  function articleCard(a){
+    return `<a href="article-detail.html?id=${a.id}" class="article-card reveal">
+      <div class="article-media"><img src="${a.img}" alt="${a.title}"></div>
+      <div class="article-body">
+        <div class="article-meta"><span>${a.category}</span><span>·</span><span>${a.readTime}</span></div>
+        <h3>${a.title}</h3>
+        <p class="muted">${a.excerpt}</p>
+        <div class="byline">By ${a.author}</div>
+      </div>
+    </a>`;
+  }
+  function nutriCard(n){
+    return `<a href="nutritionists.html#${n.id}" class="nutri-card reveal">
+      <div class="nutri-avatar"><img src="${n.img}" alt="${n.name}"></div>
+      <div class="nutri-info">
+        <h3>${n.name}</h3>
+        <div class="nutri-title">${n.title}</div>
+        <div class="nutri-rating">★ <b>${n.rating}</b> (${n.reviews} reviews)</div>
+        <div class="nutri-price">${money(n.price)} <span class="muted" style="font-size:13px">${n.unit}</span></div>
+      </div>
+    </a>`;
+  }
+
+  document.getElementById("featuredEquipment").innerHTML = EQUIPMENT.slice(0,3).map(equipCard).join("");
+  document.getElementById("featuredSupplements").innerHTML = SUPPLEMENTS.slice(0,4).map(suppCard).join("");
+  document.getElementById("featuredArticles").innerHTML = ARTICLES.slice(0,3).map(articleCard).join("");
+  document.getElementById("featuredNutritionists").innerHTML = NUTRITIONISTS.slice(0,2).map(nutriCard).join("");
+</script>
+</body>
+</html>

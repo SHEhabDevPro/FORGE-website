@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">Article — FORGE</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .article-hero{ aspect-ratio:21/9; border-radius:6px; overflow:hidden; border:1px solid var(--line); margin:32px 0 40px; }
+  .article-hero img{ width:100%; height:100%; object-fit:cover; }
+  .article-content{ max-width:760px; margin:0 auto; }
+  .article-content p{ color:#d3d4da; font-size:17px; margin-bottom:22px; }
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><span class="dot"></span>FORGE</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" data-page="home">Home</a></li>
+      <li><a href="equipment.html" data-page="equipment">Equipment</a></li>
+      <li><a href="supplements.html" data-page="supplements">Supplements</a></li>
+      <li><a href="articles.html" data-page="articles">Articles</a></li>
+      <li><a href="nutritionists.html" data-page="nutritionists">Nutritionists</a></li>
+    </ul>
+    <div class="nav-cta" id="navAuthSlot"></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+  </div>
+</nav>
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>★ FREE SHIPPING ON EQUIPMENT OVER $500</span>
+    <span>★ NEW: HIP THRUST MACHINE JUST RESTOCKED</span>
+    <span>★ BOOK A NUTRITIONIST THIS WEEK, SAVE 10%</span>
+    <span>★ THIRD-PARTY TESTED SUPPLEMENTS, ALWAYS</span>
+    <span>★ FREE SHIPPING ON EQUIPMENT OVER $500</span>
+    <span>★ NEW: HIP THRUST MACHINE JUST RESTOCKED</span>
+    <span>★ BOOK A NUTRITIONIST THIS WEEK, SAVE 10%</span>
+    <span>★ THIRD-PARTY TESTED SUPPLEMENTS, ALWAYS</span>
+  </div>
+</div>
+
+
+<div class="wrap">
+  <div class="article-content" id="articleWrap"></div>
+
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">Keep Reading</div><h2 style="font-size:32px">More Articles</h2></div></div>
+    <div class="grid grid-3" id="moreArticles"></div>
+  </section>
+</div>
+
+<footer id="footer"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/footer.js"></script>
+<script>
+  initNav("articles");
+  const item = findById(ARTICLES, qs("id"));
+
+  if(!item){
+    document.getElementById("articleWrap").innerHTML = `<div class="section text-center"><h2>Article Not Found</h2><a href="articles.html" class="btn btn-primary mt-24">Back To Articles</a></div>`;
+  } else {
+    document.title = item.title + " — FORGE";
+    document.getElementById("articleWrap").innerHTML = `
+      <div class="eyebrow mt-40">${item.category}</div>
+      <h1 style="font-size:clamp(30px,5vw,50px);margin-top:16px;text-transform:none;font-family:var(--body);font-weight:800;letter-spacing:-0.01em">${item.title}</h1>
+      <div class="byline mt-16" style="font-size:13px">By ${item.author} · ${new Date(item.date).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'})} · ${item.readTime}</div>
+      <div class="article-hero"><img src="${item.img}" alt="${item.title}"></div>
+      ${item.body.map(p => `<p>${p}</p>`).join("")}
+    `;
+
+    const more = ARTICLES.filter(a => a.id !== item.id).slice(0,3);
+    document.getElementById("moreArticles").innerHTML = more.map(a => `
+      <a href="article-detail.html?id=${a.id}" class="article-card reveal">
+        <div class="article-media"><img src="${a.img}" alt="${a.title}"></div>
+        <div class="article-body">
+          <div class="article-meta"><span>${a.category}</span><span>·</span><span>${a.readTime}</span></div>
+          <h3>${a.title}</h3>
+          <div class="byline">By ${a.author}</div>
+        </div>
+      </a>
+    `).join("");
+  }
+</script>
+</body>
+</html>
